@@ -27,6 +27,12 @@ public class UserResourceActionTest extends StrutsJUnit5Test {
         org.apache.struts2.ServletActionContext.setResponse(this.response);
 
         this.request.setRequestURI(actionUri);
+        // Struts 7.5.0 起（WW-5842 / S2-086）：Action 映射改为以「容器授权的 servlet path」为准，
+        // RequestUtils.getUri() 不再回退到 requestURI - contextPath。Mock 请求必须显式
+        // 设置 servletPath，否则映射解析出来的 action name 为空 → "There is no Action mapped for action name ."。
+        // 注：struts2-junit-plugin 7.5.1 的 StrutsJUnit4TestCase.getActionProxy() 已经同时
+        // 设置 requestURI + servletPath；这里因为覆写了 executeAction 所以要自己补。
+        this.request.setServletPath(actionUri);
         org.apache.struts2.dispatcher.mapper.ActionMapping mapping = getActionMapping(this.request);
         org.apache.struts2.ActionProxyFactory factory =
             this.container.getInstance(org.apache.struts2.ActionProxyFactory.class);

@@ -4,9 +4,13 @@
         "https://struts.apache.org/dtds/struts-6.0.dtd">
 <struts>
 
-    <!-- 全局上传限制：10MB、白名单 MIME -->
-    <constant name="struts.actionFileUpload.maxSize" value="10485760"/>
-    <constant name="struts.actionFileUpload.allowedTypes"
+    <!-- 全局上传限制：10MB、白名单 MIME
+         注意：官方常量名是 struts.multipart.*（不是 struts.actionFileUpload.*），
+         之前的 struts.actionFileUpload.maxSize 不是官方常量，会被静默忽略。 -->
+    <constant name="struts.multipart.maxSize" value="10485760"/>
+    <constant name="struts.multipart.maxFiles" value="10"/>
+    <constant name="struts.multipart.maxParameterCount" value="100"/>
+    <constant name="struts.multipart.allowedTypes"
               value="image/jpeg,image/png,application/pdf,text/plain"/>
 
     <package name="default" namespace="/" extends="struts-default">

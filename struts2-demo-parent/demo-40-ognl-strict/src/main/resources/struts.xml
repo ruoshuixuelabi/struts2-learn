@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts PUBLIC
+        "-//Apache Software Foundation//DTD Struts Configuration 6.0//EN"
+        "https://struts.apache.org/dtds/struts-6.0.dtd">
+<struts>
+
+    <!--
+        ==================================================================
+        Struts 7.5.x：OGNL 精确大小写匹配 + @StrutsParameter 强制
+        ==================================================================
+        本 demo 只断言【实测可验证】的两条行为：
+
+        ① OGNL 3.4.17 的精确大小写匹配（WW-5837）
+           实测对照（同一份测试）：
+             7.3.0：'abc'.TOUPPERCASE  => ABC   （大小写不敏感，命中 getter）
+             7.5.1：'abc'.TOUPPERCASE  => null  （大小写敏感，未命中）
+           注意只有「属性式访问」（不带括号）变了；带括号的方法式调用两版都是 null。
+
+        ② struts.parameters.requireAnnotations=true 时，
+           只有标注了 @StrutsParameter 的 setter 才会被参数绑定调用。
+
+        ⚠️ 关于「OGNL 默认排除 java.beans / java.lang.reflect / java.lang.invoke」
+           （官方 WW-5838 的措辞）：**在 7.5.1 的产物里实测不成立**——
+           三个包都可以正常访问（详见 ch55）。所以本 demo 不做该断言。
+    -->
+
+    <package name="default" namespace="/" extends="struts-default" strict-method-invocation="true">
+        <action name="strict" class="com.example.learn.struts2.demo40.StrictAction">
+            <result name="success">/strict-result.jsp</result>
+        </action>
+    </package>
+</struts>

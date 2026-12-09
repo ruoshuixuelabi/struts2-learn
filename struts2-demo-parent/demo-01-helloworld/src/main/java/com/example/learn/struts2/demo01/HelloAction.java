@@ -11,7 +11,7 @@ public class HelloAction implements Action {
 
     @Override
     public String execute() {
-        message = "Hello, Struts 7.3.0!";
+        message = "Hello, Struts 7.5.1!";
         return SUCCESS;
     }
 }

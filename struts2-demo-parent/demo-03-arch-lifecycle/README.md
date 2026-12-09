@@ -1,6 +1,6 @@
 # Demo 03: 核心架构与请求生命周期
 
-演示 Struts 7.3.0 完整请求生命周期：**Filter 入口 → ActionProxy → 自定义拦截器栈 → Action → Result**。
+演示 Struts 7.5.1 完整请求生命周期：**Filter 入口 → ActionProxy → 自定义拦截器栈 → Action → Result**。
 
 本 demo 串联两个自定义拦截器 `LifecycleLoggerInterceptor`（打印前后日志）和 `LifecycleTimerInterceptor`（计时），让你在控制台看到完整的"洋葱模型"调用链。
 

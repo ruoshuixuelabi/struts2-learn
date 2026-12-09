@@ -1,6 +1,6 @@
 # Demo 30: SiteMesh 插件（Filter 装饰器）
 
-演示 Struts 7.3.0 `struts2-sitemesh-plugin` + SiteMesh 3.2.1：用 `sitemesh3.xml` + 装饰器 JSP（decorator）自动包装业务 JSP，统一 header/sidebar/footer。
+演示 Struts 7.5.1 `struts2-sitemesh-plugin` + SiteMesh 3.2.1：用 `sitemesh3.xml` + 装饰器 JSP（decorator）自动包装业务 JSP，统一 header/sidebar/footer。
 
 > **注意**：SiteMesh 插件自 Struts 7.x 起被官方标记为 deprecated（按 Spec §11.1）。**新项目推荐迁到 FreeMarker 装饰器或前端 SPA**；本 demo 仅用于学习与维护遗留项目。
 

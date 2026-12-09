@@ -7,18 +7,20 @@
     <artifactId>struts2-demo-parent</artifactId>
     <version>1.0.0-SNAPSHOT</version>
     <packaging>pom</packaging>
-    <name>Struts 7.3.0 GA Demo Parent</name>
-    <description>当前版本 Struts 7.3.0 GA 学习 demo 父项目（JDK 17 + Jakarta Servlet 6）</description>
+    <name>Struts 7.5.1 GA Demo Parent</name>
+    <description>当前版本 Struts 7.5.1 GA 学习 demo 父项目（JDK 17 + Jakarta Servlet 6）</description>
     <modules>
-        <module>struts2-1</module>
-        <module>struts2-2</module>
-        <module>struts2-3</module>
-        <module>struts2-4</module>
-        <module>struts2-5</module>
-        <module>struts2-6</module>
-        <module>struts2-7</module>
-        <module>struts2-8</module>
-        <module>struts2-9</module>
+        <!--
+            早期个人练习残留模块 struts2-1 … struts2-9 已从 <modules> 移除（文件保留在磁盘上）。
+
+            原因：
+            1) 它们的包名是 com.fuxi.struts2.*，与教程正文的 com.example.learn.struts2.* 无关，
+               也不在 demos/README.md 的子模块索引里；
+            2) struts2-2 … struts2-9 硬编码 <release>25</release>，本机 JDK 21 编不过，
+               会让根目录 `mvn clean test` 在到达 demo-01 之前就失败。
+
+            如需单独构建其中某个模块，可直接在该目录下执行 mvn。
+        -->
         <module>struts2-demo-test-support</module>
         <module>demo-01-helloworld</module>
         <module>demo-02-action-three-ways</module>
@@ -56,9 +58,18 @@
         <module>demo-34-plugin-jfreechart</module>
         <module>demo-35-plugin-async</module>
         <module>demo-36-plugin-custom</module>
+        <module>demo-37-boot</module>
+        <module>demo-38-resource-isolation</module>
+        <module>demo-39-http-method</module>
+        <module>demo-40-ognl-strict</module>
     </modules>
     <properties>
-        <struts.version>7.3.0</struts.version>
+        <struts.version>7.5.1</struts.version>
+        <!--
+            6.x 线最后一个版本（2026-11-20 GA）。仅供两个在 7.x 线未发布的插件使用：
+            struts2-oval-plugin、struts2-sitemesh-plugin（两者在 7.x 从未发布）。
+        -->
+        <struts6.version>6.13.0</struts6.version>
         <jetty-plugin.version>11.0.26</jetty-plugin.version>
         <lombok.version>1.18.48</lombok.version>
         <log4j2.version>2.26.1</log4j2.version>
@@ -84,6 +95,16 @@
                 <groupId>com.example.learn</groupId>
                 <artifactId>struts2-demo-test-support</artifactId>
                 <version>${project.version}</version>
+            </dependency>
+            <!--
+                Struts Boot（WW-5791，7.5.0 引入，官方标注 experimental）：
+                从 main() 用内嵌 Tomcat 启动 Struts 应用，Action 用 ActionRegistry 编程注册。
+                自带 struts2-core + 内嵌 Tomcat。
+            -->
+            <dependency>
+                <groupId>org.apache.struts</groupId>
+                <artifactId>struts2-boot-starter</artifactId>
+                <version>${struts.version}</version>
             </dependency>
             <!-- 官方插件（17 个活跃 + 1 个自定义基础） -->
             <dependency>
@@ -116,10 +137,16 @@
                 <artifactId>struts2-bean-validation-plugin</artifactId>
                 <version>${struts.version}</version>
             </dependency>
+            <!--
+                struts2-oval-plugin 与 struts2-sitemesh-plugin 在 7.x 线【从未发布】
+                （中央仓库最高只到 6.13.0，实测 repo1.maven.org maven-metadata.xml）。
+                所以这两条不能用 ${struts.version}——否则引用它们的模块会去拉一个
+                根本不存在的 7.5.1 版本。此处固定为 6.x 线最后一个版本 6.13.0。
+            -->
             <dependency>
                 <groupId>org.apache.struts</groupId>
                 <artifactId>struts2-oval-plugin</artifactId>
-                <version>${struts.version}</version>
+                <version>${struts6.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.apache.struts</groupId>
@@ -129,7 +156,7 @@
             <dependency>
                 <groupId>org.apache.struts</groupId>
                 <artifactId>struts2-sitemesh-plugin</artifactId>
-                <version>${struts.version}</version>
+                <version>${struts6.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.apache.struts</groupId>

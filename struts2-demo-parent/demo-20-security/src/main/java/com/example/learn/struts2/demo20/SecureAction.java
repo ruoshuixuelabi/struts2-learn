@@ -26,7 +26,7 @@ public class SecureAction extends ActionSupport {
 
     // 一个普通业务方法（被允许通过 strictMethodInvocation 调用）
     public String info() {
-        display = "info: struts 7.3.0 hard demo";
+        display = "info: struts 7.5.1 hard demo";
         return SUCCESS;
     }
 

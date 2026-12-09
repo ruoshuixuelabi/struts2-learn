@@ -12,7 +12,7 @@ public class GreetAction extends ActionSupport {
             addFieldError("name", "name 不能为空");
             return INPUT;
         }
-        message = "Hello, " + name + "! (Struts 7.3.0)";
+        message = "Hello, " + name + "! (Struts 7.5.1)";
         return SUCCESS;
     }
 

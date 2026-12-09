@@ -29,7 +29,7 @@ mvn -pl demo-17-ognl-security jetty:run
 
 - **`@StrutsParameter`**：字段必须显式声明才被 params 拦截器注入
 - **`required = true`**：未传参数时抛 `StrutsParameterValidationException`
-- **`struts.xwork.allowed.package.names`**：限制 OGNL 可访问的包
+- **`struts.allowed.namespace.names`**（注：官方常量名，不是 `struts.xwork.allowed.package.names`）：限制 OGNL 可访问的包
 - **拦截器**：字符串黑名单作为最后一道防线
 
 ## 对应文档

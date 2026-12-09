@@ -1,4 +1,4 @@
-# Demo 10: 异常处理（Struts 7.3.0）
+# Demo 10: 异常处理（Struts 7.5.1）
 
 演示 Struts 2.x 两层异常处理：全局 exception-mapping + Action 级 exception-mapping + 编程式 try-catch + 自定义异常。
 

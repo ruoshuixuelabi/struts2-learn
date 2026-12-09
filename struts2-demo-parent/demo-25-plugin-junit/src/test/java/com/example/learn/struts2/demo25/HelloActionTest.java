@@ -40,7 +40,7 @@ public class HelloActionTest extends StrutsJUnit5Test<HelloAction> {
         assertEquals("success", result);
         HelloAction action = getAction();
         assertEquals(
-            "Hello, Struts 7.3.0 (JUnit 5)!",
+            "Hello, Struts 7.5.1 (JUnit 5)!",
             action.getMessage()
         );
     }

@@ -1,6 +1,6 @@
 # Demo 05: 拦截器高级用法
 
-演示 Struts 7.3.0 拦截器高级特性：**拦截器栈顺序** + **`includeMethods` / `excludeMethods` 方法过滤** + **`MethodFilterInterceptor`**。
+演示 Struts 7.5.1 拦截器高级特性：**拦截器栈顺序** + **`includeMethods` / `excludeMethods` 方法过滤** + **`MethodFilterInterceptor`**。
 
 本 demo 模拟"权限校验"场景：
 - `LogInterceptor`（继承 `AbstractInterceptor`）记录所有方法调用

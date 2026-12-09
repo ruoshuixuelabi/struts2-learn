@@ -3,8 +3,13 @@
 > 本文档对照官方 [Struts 6.x.x to 7.x.x migration guide](https://cwiki.apache.org/confluence/x/tAljFQ)
 > 梳理**影响本仓库 tutorial demo 的全部变更**，以及在本仓库里**已应用的对策**。
 >
-> 适用版本：Struts 7.3.0 GA（[2026-08-01 发布](https://struts.apache.org/announce.html)）。
-> 当前仓库 demo 全部基于此版本测试通过（`mvn test` 全 35 模块 BUILD SUCCESS）。
+> 适用版本：Struts **7.5.1 GA**（[2026-11-26 发布](https://struts.apache.org/announce.html)）。
+> 当前仓库 demo 全部基于此版本测试通过（父 POM 根目录 `mvn clean test` ⇒ BUILD SUCCESS，
+> 40 个 demo 子模块 + 43 个 reactor 项目，133 tests 全绿）。
+>
+> **从 7.3.0 → 7.5.1 的增量变更**见 `struts2-learn/52-StrutsBoot.md` ~ `55-OGNL与StrutsParameter收紧.md`
+> 四章；核验档案见
+> `docs/superpowers/specs/2026-12-09-struts2-7-5-1-source-notes.md`。
 
 ---
 
@@ -215,10 +220,10 @@ ${attributes.userName}
 
 | 旧 | 新 | 备注 |
 |---|---|---|
-| Struts 6.x | **Struts 7.3.0** | 父 pom `struts2.version` |
+| Struts 6.x | **Struts 7.5.1** | 父 pom `struts2.version` |
 | JUnit 4 / TestNG 7 | **JUnit 5 + TestNG 7** | Struts 7.x 自带 `junit-plugin` 只提供 `StrutsJUnit4TestCase`（JUnit 4 风格），需自行写 `@BeforeEach` 包装 |
 | Surefire 2.x | **Surefire 3.2.5** | TestNG provider artifactId 是 `surefire-testng`（不是 `-provider` 后缀）|
-| DTD 资源 | 仍是 `struts-6.0.dtd` | `struts-7.0.dtd` / `struts-7.3.0.dtd` 当前 **404**。Struts 7.x 配置 schema 与 6.x 兼容，可继续用 `struts-6.0.dtd` |
+| DTD 资源 | 仍是 `struts-6.0.dtd` | `struts-7.0.dtd` / `struts-7.5.1.dtd` 当前 **404**。Struts 7.x 配置 schema 与 6.x 兼容，可继续用 `struts-6.0.dtd` |
 
 ### 8.1 本仓库 Surefire + TestNG 集成（demo-16）
 

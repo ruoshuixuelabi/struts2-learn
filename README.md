@@ -4,20 +4,20 @@
 
 ## 📊 父项目对照
 
-| 父项目目录 | Struts 版本 | JDK | Servlet API | Tomcat | 子模块数 | 内容 |
-|---|---|---|---|---|---|---|
-| [`struts2-demo-parent/`](./struts2-demo-parent/) | **7.3.0** | 17 | jakarta.servlet 6.0 | 10.1+ | 36 | 主线 + 活跃插件 + 自定义插件 |
-| [`struts2-legacy-demo-parent/`](./struts2-legacy-demo-parent/) | **2.5.30** | 8 | javax.servlet 4.0 | 9.x | 8 | 6.0 弃用 + 7.x 移除插件 |
-| [`struts2-ancient-demo-parent/`](./struts2-ancient-demo-parent/) | **2.3.37** | 7 | javax.servlet 3.1 | 8.5+ | 6 | 2.5 之前移除插件 |
-| [`struts1-demo-parent/`](./struts1-demo-parent/) | **1.3.10** | 5/6 | javax.servlet 2.5 | 7.x/8.x | 2 | Struts 1 历史 |
+| 父项目目录 | Struts 版本 | JDK | Servlet API | Tomcat | 子模块数 | EOL 状态 | 内容 |
+|---|---|---|---|---|---|---|---|
+| [`struts2-demo-parent/`](./struts2-demo-parent/) | **7.5.1** | 17 | jakarta.servlet 6.0 | 10.1+ | 40 | 🟢 **活跃**(2026-11-26 GA,教程主线基于 7.5.1) | 主线 + 活跃插件 + 自定义插件 |
+| [`struts2-legacy-demo-parent/`](./struts2-legacy-demo-parent/) | **2.5.30** | 8 | javax.servlet 4.0 | 9.x | 8 | 🟠 **EOL 2023-10-30 软停止式**(公告后 2024-01-29 仍有 2.5.32/2.5.33 GA;官方公告 [a20231030](https://struts.apache.org/announce-2023#a20231030)) | 6.0 弃用 + 7.x 移除插件(历史对比) |
+| [`struts2-ancient-demo-parent/`](./struts2-ancient-demo-parent/) | **2.3.37** | 7 | javax.servlet 3.1 | 8.5+ | 6 | 🔴 **EOL 2019-09-12** | 2.5 之前移除插件(考古用) |
+| [`struts1-demo-parent/`](./struts1-demo-parent/) | **1.3.10** | 5/6 | javax.servlet 2.5 | 7.x/8.x | 2 | 🔴 **EOL 2013-04-05** | Struts 1 历史 |
 
-**合计 52 个 demo 子模块**。
+**合计 56 个 demo 子模块**（主线 40 + legacy 8 + ancient 6 + struts1 2）。
 
 ---
 
 ## 🎯 子模块索引
 
-### 📘 `struts2-demo-parent/`（Struts 7.3.0 + JDK 17 + jakarta.servlet 6.0）— 36 个
+### 📘 `struts2-demo-parent/`（Struts 7.5.1 + JDK 17 + jakarta.servlet 6.0）— 40 个
 
 #### 主线（01–20）
 
@@ -64,6 +64,15 @@
 | [`demo-34-plugin-jfreechart`](./struts2-demo-parent/demo-34-plugin-jfreechart/) | JFreeChart 1.5 饼图/柱状图/折线图 | [36](./../struts2-learn/36-插件-JFreeChart.md) |
 | [`demo-35-plugin-async`](./struts2-demo-parent/demo-35-plugin-async/) | 异步 Action（`executeAndWait` + SSE）| [37](./../struts2-learn/37-插件-Async.md) |
 | [`demo-36-plugin-custom`](./struts2-demo-parent/demo-36-plugin-custom/) | 自定义 ResultType 插件开发 | [39](./../struts2-learn/39-插件-自定义插件编写指南.md) |
+
+#### 🆕 7.5.x 新特性（37–40）
+
+| 子模块 | 主题 | 状态 |
+|---|---|---|
+| [`demo-37-boot`](./struts2-demo-parent/demo-37-boot/) | Struts Boot（`main()` 启动 + 编程式 Action 注册）| ⚠ 用 `exec:java` 启动；**Windows 上无法启动**（见其 README） |
+| [`demo-38-resource-isolation`](./struts2-demo-parent/demo-38-resource-isolation/) | 资源隔离拦截器（coep / coop / fetchMetadata）| ✅ 可跑 |
+| [`demo-39-http-method`](./struts2-demo-parent/demo-39-http-method/) | HTTP 方法限制（`@HttpGet` 族 + `http-method`）| ✅ 可跑 |
+| [`demo-40-ognl-strict`](./struts2-demo-parent/demo-40-ognl-strict/) | OGNL 精确大小写匹配 + `@StrutsParameter` 强制 | ✅ 可跑 |
 
 ### 📕 `struts2-legacy-demo-parent/`（Struts 2.5.30 + JDK 8 + javax.servlet 4.0）— 8 个
 
@@ -132,7 +141,14 @@ OSGi / Portlet / Portlet Tiles / Plexus 等需要**额外基础设施**的插件
 - `legacy-demo-04-plexus`：需 Plexus 容器启动
 - `legacy-demo-05-portlet` / `legacy-demo-06-portlet-tiles`：需 Liferay/Pluto/WebSphere Portal
 
-其余 48 个 demo 均可 `mvn jetty:run` 跑通。
+其余 52 个 demo 均可 `mvn jetty:run` 跑通。
+
+> ⚠️ **两个例外**：
+> - `demo-37-boot`（Struts Boot）不是 war，**没有 `jetty:run`** —— 用
+>   `mvn -pl demo-37-boot exec:java` 从 `main()` 启动；
+>   且它在 **Windows 上无法启动**（`File.setWritable(true,true)` 对目录恒返回 false ⇒
+>   `StrutsBootServer.createBaseDir()` 必抛异常，上游 CI 只跑 ubuntu）。
+>   详见 [demo-37-boot/README.md](./struts2-demo-parent/demo-37-boot/README.md)。
 
 ---
 
@@ -140,8 +156,8 @@ OSGi / Portlet / Portlet Tiles / Plexus 等需要**额外基础设施**的插件
 
 | 父项目 | 子模块数 | 可直接跑 | 仅配置示例 |
 |---|---|---|---|
-| struts2-demo-parent | 36 | 36 | 0 |
+| struts2-demo-parent | 40 | 40 | 0 |
 | struts2-legacy-demo-parent | 8 | 4 | 4 |
 | struts2-ancient-demo-parent | 6 | 3 | 3 |
 | struts1-demo-parent | 2 | 2 | 0 |
-| **合计** | **52** | **45** | **7** |
+| **合计** | **56** | **49** | **7** |

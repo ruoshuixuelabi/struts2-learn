@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts PUBLIC
+        "-//Apache Software Foundation//DTD Struts Configuration 7.5//EN"
+        "https://struts.apache.org/dtds/struts-7.5.dtd">
+<struts>
+
+    <!--
+        ==================================================================
+        Struts 7.5.x HTTP 方法限制
+        ==================================================================
+        实测：
+        - struts-7.5.dtd 里 <action> 多了两个属性：
+              http-method CDATA #IMPLIED
+              extension   CDATA #IMPLIED
+          （struts-6.0.dtd / 6.5.dtd 都没有 http-method）
+        - 解析入口 XmlDocConfigurationProvider.buildHttpMethods()：
+              Element.getAttribute("http-method")
+              → TextParseUtil.commaDelimitedStringToSet(...)
+              → 逐个 HttpMethod.valueOf(...)
+        - HttpMethodInterceptor.doIntercept()：注解声明的方法 与
+          ActionConfig.getHttpMethods() 求【交集】（retainAll），
+          两个都配时以更严格的为准。
+        - 拒绝时 rejectRequest()：写 Allow 响应头 + sendError(405)。
+          若配置了 badRequestResult（默认名见 HttpMethodInterceptor），
+          则改为走该 result，不发 405。
+    -->
+
+    <package name="default" namespace="/" extends="struts-default" strict-method-invocation="true">
+
+        <interceptors>
+            <!--
+                httpMethod 拦截器必须放在 defaultStack 【之后】
+                ——它要在 Action 之前判定方法，放前面也能工作，
+                   但 defaultStack 里已经含有一个 httpMethod 引用，
+                   放在 defaultStack 之后会重复执行。
+                   这里显式自定义栈，保证只判定一次且位置清晰。
+            -->
+            <interceptor-stack name="httpMethodStack">
+                <interceptor-ref name="defaultStack"/>
+            </interceptor-stack>
+        </interceptors>
+
+        <default-interceptor-ref name="httpMethodStack"/>
+
+        <!--
+            405 时的兜底页面（可选）。
+            HttpMethodInterceptor 的 badRequestResultName 默认值就是字符串 "bad-request"
+            （实测：构造器里 ldc "bad-request" → putfield badRequestResultName）。
+            若配置里能解析出同名 result ⇒ 走该 result（不返回 405）；
+            解析不到 ⇒ 走 405 分支：写 Allow 响应头 + sendError(405)。
+            下面的 default 包故意【不】配 bad-request，用来演示 405 分支。
+        -->
+        <global-results>
+            <result name="bad-request">/method-not-allowed.jsp</result>
+        </global-results>
+
+        <!--
+            方式一：struts.xml 的 http-method 属性（WW-3717）。
+            值是逗号分隔的 HttpMethod 枚举名。
+        -->
+        <action name="list" class="com.example.learn.struts2.demo39.HttpMethodAction"
+                method="list" http-method="GET">
+            <result name="success">/method-result.jsp</result>
+        </action>
+
+        <!-- 方式二：注解 @HttpPost（见 HttpMethodAction.save） -->
+        <action name="save" class="com.example.learn.struts2.demo39.HttpMethodAction"
+                method="save">
+            <result name="success">/method-result.jsp</result>
+        </action>
+
+        <!-- 方式三：注解 @HttpGet -->
+        <action name="show" class="com.example.learn.struts2.demo39.HttpMethodAction"
+                method="show">
+            <result name="success">/method-result.jsp</result>
+        </action>
+
+        <!-- 方式四：注解 @HttpGetOrPost -->
+        <action name="toggle" class="com.example.learn.struts2.demo39.HttpMethodAction"
+                method="toggle">
+            <result name="success">/method-result.jsp</result>
+        </action>
+    </package>
+
+    <!--
+        ==================================================================
+        对照包：没有配置 bad-request result ⇒ 走 405 分支
+        ==================================================================
+        HttpMethodInterceptor.rejectRequest() 的逻辑（实测字节码）：
+          badRequestResultName = getBadRequestResultName(invocation)
+            → 若 Action 实现 HttpMethodAware，取它自己的名字
+            → 否则用拦截器的默认值 "bad-request"
+          if (ResultResolution.canResolve(invocation, badRequestResultName))
+              return badRequestResultName;          // 走自定义 result
+          否则：
+              response.setHeader("Allow", 允许方法逗号连接)
+              response.sendError(405)
+              return "none";
+    -->
+    <package name="no-bad-request" namespace="/strict" extends="struts-default"
+             strict-method-invocation="true">
+        <action name="list" class="com.example.learn.struts2.demo39.HttpMethodAction"
+                method="list" http-method="GET">
+            <result name="success">/method-result.jsp</result>
+        </action>
+    </package>
+</struts>

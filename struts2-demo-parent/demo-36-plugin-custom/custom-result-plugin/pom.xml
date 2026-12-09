@@ -33,5 +33,28 @@
             <artifactId>junit-jupiter</artifactId>
             <scope>test</scope>
         </dependency>
+        <!--
+            Spring 的 MockHttpServletResponse / MockServletContext：
+            让 UpperCaseResultTest 能真正调用 doExecute 并断言响应内容
+            （旧版测试只是断言 String.toUpperCase()，压根没碰被测类）。
+            struts2-junit-plugin 自带 spring-test，但本模块不依赖它，所以显式声明。
+        -->
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-test</artifactId>
+            <version>${spring.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <!--
+            spring-test 的 MockHttpServletResponse 内部要用 spring-web 的 MediaType，
+            而 spring-test 不会把 spring-web 透出来 ⇒ 必须显式声明（与
+            struts2-demo-test-support 里同样的处理）。
+        -->
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-web</artifactId>
+            <version>${spring.version}</version>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 </project>

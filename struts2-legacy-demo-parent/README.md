@@ -1,6 +1,14 @@
 # Struts 2 Legacy Demo Parent（Struts 2.5.30）
 
-**遗留版本**，覆盖 6.0 弃用 + 7.x 移除的插件。
+> ⚠️ **Struts 2.5.x 已 EOL（2023-10-30）**——本父项目仅用于**历史对比与考古**,**严禁**用于新项目或生产环境。
+>
+> - **官方 EOL 公告**:<https://struts.apache.org/announce-2023#a20231030>
+> - **官方 EOL 矩阵**:<https://struts.apache.org/eol-versions.html>
+> - **推荐升级路径**:2.5.x → **6.x.x**（平滑过渡）→ **7.5.1**（Jakarta 重构）
+> - **EOL 后支持**:官方完全停止安全补丁;可选 HeroDevs NES 商业扩展支持(Apache 不背书)
+> - **资源保留**:Maven 工件 / 下载 / Git `support/struts-2-5-x` 分支均永久保留,仅无补丁
+
+**遗留版本**,覆盖 6.0 弃用 + 7.x 移除的插件。
 
 - Struts 版本：2.5.30
 - JDK：8

@@ -12,7 +12,7 @@
 
 ## 关于"@Async 注解"
 
-MD 第 37 章提到 `@Async` 注解，但 `struts2-async-plugin` 7.3.0 实际未提供该注解；
+MD 第 37 章提到 `@Async` 注解，但 `struts2-async-plugin` 7.5.1 实际未提供该注解；
 异步能力通过 **`execAndWait` 拦截器**（来自 `struts2-core`，Struts 7.x 改名 camelCase；旧名 `executeAndWait` 已移除）+ **Servlet 3.0 `AsyncContext`** 组合实现。
 本 demo 在 Action 类顶部用 Java 注释说明这点。
 

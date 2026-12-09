@@ -1,4 +1,4 @@
-# Demo 14: 验证框架 XML 校验（Struts 7.3.0）
+# Demo 14: 验证框架 XML 校验（Struts 7.5.1）
 
 演示 Struts 2.x 经典 **XML 校验**：`<ActionClass>-validation.xml` + 验证失败自动返回 `input` result。
 

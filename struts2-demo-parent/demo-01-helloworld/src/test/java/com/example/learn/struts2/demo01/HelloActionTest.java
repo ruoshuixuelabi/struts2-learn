@@ -17,6 +17,6 @@ public class HelloActionTest extends StrutsJUnit5Test {
         String result = executeAction("/hello.action");
         assertEquals(Action.SUCCESS, result);
         HelloAction action = (HelloAction) actionInvocation.getAction();
-        assertEquals("Hello, Struts 7.3.0!", action.getMessage());
+        assertEquals("Hello, Struts 7.5.1!", action.getMessage());
     }
 }

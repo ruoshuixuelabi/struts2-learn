@@ -12,6 +12,7 @@
     <!-- ============================================== -->
     <!-- 第 2 道：OGNL allowlist（限制可访问包）         -->
     <!-- ============================================== -->
+    <!-- 注意：官方常量名是 struts.allowed.namespace.names（不是 struts.xwork.allowed.package.names） -->
     <constant name="struts.allowed.namespace.names" value="
         java.lang,
         java.util,
@@ -20,7 +21,8 @@
         com.example.learn.struts2
     "/>
 
-    <!-- 7.x 默认开启；显式列出常见危险类 -->
+    <!-- 7.x 默认开启；显式列出常见危险类
+         注意：官方常量名是 struts.excludedClasses（顶层，不是 ognl.* namespace） -->
     <constant name="struts.excludedClasses" value="
         java.lang.Runtime,
         java.lang.ProcessBuilder,

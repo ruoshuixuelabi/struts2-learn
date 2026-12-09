@@ -1,6 +1,6 @@
 # Demo 06: 值栈 ValueStack
 
-演示 Struts 7.3.0 值栈（ValueStack）三种放数据方式：
+演示 Struts 7.5.1 值栈（ValueStack）三种放数据方式：
 1. **Action 属性**（最常用）—— 直接给字段赋值
 2. **`stack.push(tempObj)`** —— 把临时对象压栈（OGNL 可访问）
 3. **`stack.set(key, value)`** —— 不增加栈深度，按 key 放值
@@ -75,6 +75,6 @@ struts.xml 加：
 
 1. **参数注入**：setter 要 `@StrutsParameter`
 2. **OGNL 访问**：视图里要读的类要进 `struts.allowlist.classes/packageNames`
-3. **EL 回显**：request 包装类的值栈查找默认关闭（`struts.disable.request.attribute.value.stack.lookup`）
+3. **EL 回显**：request 包装类的值栈查找默认**启用**（`struts.disableRequestAttributeValueStackLookup`，**注**：官方常量名驼峰，不是点分隔 `struts.disable.request.attribute.value.stack.lookup`；该错误写法在 StrutsConstants.java 中不存在）
 
 建议直接给每个现代 demo 的 struts.xml 都加上 `struts.allowlist.packageNames` 指向自己的包——一了百了。这个案子从 ValueStack 教学升级为 Struts 7 安全模型全套实景课，血赚。

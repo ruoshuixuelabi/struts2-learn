@@ -1,6 +1,6 @@
 # Demo 27: Bean-Validation 插件（JSR-303 集成）
 
-演示 Struts 7.3.0 `struts2-bean-validation-plugin` + Hibernate Validator + Jakarta Validation API：用 `@NotNull` / `@Size` / `@Email` 等 JSR-303 注解做字段验证。
+演示 Struts 7.5.1 `struts2-bean-validation-plugin` + Hibernate Validator + Jakarta Validation API：用 `@NotNull` / `@Size` / `@Email` 等 JSR-303 注解做字段验证。
 
 ## 启动
 

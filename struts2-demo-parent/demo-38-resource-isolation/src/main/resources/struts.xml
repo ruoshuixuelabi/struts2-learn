@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts PUBLIC
+        "-//Apache Software Foundation//DTD Struts Configuration 6.0//EN"
+        "https://struts.apache.org/dtds/struts-6.0.dtd">
+<struts>
+
+    <!--
+        ==================================================================
+        Struts 7.5.x 资源隔离三拦截器演示
+        ==================================================================
+        实测（struts2-core 7.5.1 的 struts-default.xml）：
+          defaultStack 里依次是
+            ... → params → conversionError → coep → coop → fetchMetadata
+                 → validation → workflow → debugging
+          三个拦截器都是 AbstractInterceptor 的子类，共享 setDisabled(String)
+          —— 置 true 即整体跳过。
+        WW-5846：exemptedPaths 的匹配基准改成【应用请求路径】（含扩展名），
+                 不再只是 contextPath。
+    -->
+
+    <package name="default" namespace="/" extends="struts-default" strict-method-invocation="true">
+
+        <interceptors>
+            <!--
+                自定义栈：显式引用三个隔离拦截器并参数化。
+                注意 exemptedPaths 里的值要写【请求路径】（以 / 开头，含 .action 扩展名），
+                例如 /public-endpoint.action —— 这是 WW-5842 之后「以容器授权的
+                servlet path 为准」的直接后果。
+            -->
+            <interceptor-stack name="isolationStack">
+                <interceptor-ref name="params"/>
+                <interceptor-ref name="conversionError"/>
+
+                <!-- COEP：默认 Cross-Origin-Embedder-Policy: require-corp -->
+                <interceptor-ref name="coep">
+                    <param name="disabled">false</param>
+                    <param name="enforcingMode">false</param>
+                    <param name="exemptedPaths">/public-endpoint.action</param>
+                </interceptor-ref>
+
+                <!-- COOP：默认 Cross-Origin-Opener-Policy: same-origin -->
+                <interceptor-ref name="coop">
+                    <param name="disabled">false</param>
+                    <param name="exemptedPaths">/public-endpoint.action</param>
+                    <param name="mode">same-origin</param>
+                </interceptor-ref>
+
+                <!--
+                    fetchMetadata：依据 Sec-Fetch-Site 等头判定是否放行。
+                    cross-site 且非「简单顶层导航」（GET/HEAD + navigate 模式）⇒ 403。
+                -->
+                <interceptor-ref name="fetchMetadata">
+                    <param name="disabled">false</param>
+                </interceptor-ref>
+
+                <interceptor-ref name="validation"/>
+                <interceptor-ref name="workflow"/>
+            </interceptor-stack>
+        </interceptors>
+
+        <default-interceptor-ref name="isolationStack"/>
+
+        <!--
+            fetchMetadata 拒绝跨站请求时，拦截器返回的结果码就是字符串 "403"。
+            Struts 需要在配置里找到同名 result，否则抛
+            "No result defined for action ... and result 403"。
+            这里用 global-results 让 package 内所有 action 共享 403 页面。
+        -->
+        <global-results>
+            <result name="403">/forbidden.jsp</result>
+        </global-results>
+
+        <action name="isolation" class="com.example.learn.struts2.demo38.IsolationAction">
+            <result name="success">/isolation-result.jsp</result>
+        </action>
+
+        <!-- 豁免路径：coep / coop 不加响应头，fetchMetadata 也不做跨站判定 -->
+        <action name="public-endpoint" class="com.example.learn.struts2.demo38.IsolationAction"
+                method="publicEndpoint">
+            <result name="success">/isolation-result.jsp</result>
+        </action>
+    </package>
+</struts>

@@ -22,7 +22,7 @@ public class GreetActionTest extends StrutsJUnit5Test {
 
         assertEquals("success", result);
         GreetAction action = (GreetAction) actionInvocation.getAction();
-        assertEquals("Hello, Alice! (Struts 7.3.0)", action.getMessage());
+        assertEquals("Hello, Alice! (Struts 7.5.1)", action.getMessage());
     }
 
     /**
@@ -67,6 +67,6 @@ public class GreetActionTest extends StrutsJUnit5Test {
 
         assertEquals("success", result);
         GreetAction action = (GreetAction) actionInvocation.getAction();
-        assertEquals("Hello, Bob! (Struts 7.3.0)", action.getMessage());
+        assertEquals("Hello, Bob! (Struts 7.5.1)", action.getMessage());
     }
 }

@@ -7,8 +7,8 @@
     <constant name="struts.allowlist.classes" value="java.lang.Math"/>
     <!-- OGNL 安全约束（7.x 推荐显式声明） -->
     <constant name="struts.ognl.expressionMaxLength" value="150"/>
-    <!-- 静态方法默认禁用；本 demo 显式启用以演示 @java.lang.Math@PI -->
-<!--    <constant name="struts.ognl.allowStaticMethodAccess" value="true"/>-->
+    <!-- 静态方法默认禁用；Struts 7.x 已移除 allowStaticMethodAccess（无开关）。
+         本 demo 用下方 allowStaticFieldAccess 演示 @java.lang.Math@PI（字段访问）。 -->
     <!--    Struts 7 访问一个静态字段 = 总闸（字段类）+ 白名单（类）+ 排除名单（不撞雷），缺一不可。
     这也完整解释了为什么 Struts 官方默认连 Math.PI 都不给看——
     7.x 的安全哲学就是"默认全关，逐层放行"，和老版本的"默认全开，黑名单堵漏"正好相反。-->

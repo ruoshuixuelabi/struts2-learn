@@ -1,6 +1,6 @@
-# Demo 01: Hello World（Struts 7.3.0）
+# Demo 01: Hello World（Struts 7.5.1）
 
-最简 Struts 7.3.0 demo：1 个 Action + 1 个 JSP + 1 个 struts.xml。
+最简 Struts 7.5.1 demo：1 个 Action + 1 个 JSP + 1 个 struts.xml。
 
 ## 启动
 

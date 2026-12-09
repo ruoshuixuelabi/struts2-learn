@@ -1,6 +1,6 @@
 # Demo 29: Tiles 插件（页面模板组合）
 
-演示 Struts 7.3.0 `struts2-tiles-plugin` + Apache Tiles 3.0.8：用 `tiles.xml` 定义 layout 模板 + 子页面继承 baseLayout 的方式组合页面（header / menu / body / footer）。
+演示 Struts 7.5.1 `struts2-tiles-plugin` + Apache Tiles 3.0.8：用 `tiles.xml` 定义 layout 模板 + 子页面继承 baseLayout 的方式组合页面（header / menu / body / footer）。
 
 ## 启动
 

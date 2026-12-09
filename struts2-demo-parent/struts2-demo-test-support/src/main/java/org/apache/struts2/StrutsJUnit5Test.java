@@ -6,12 +6,13 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 
 import java.io.UnsupportedEncodingException;
+import java.util.Map;
 
 /**
  * JUnit 5 友好的 Struts2 Action 测试基类（支持泛型指定 Action 类型）。
  *
  * <h2>为什么需要这个类</h2>
- * <p>官方 {@code struts2-junit-plugin} 7.3.0 只提供 JUnit 4 风格的基类
+ * <p>官方 {@code struts2-junit-plugin} 7.5.1 仍只提供 JUnit 4 风格的基类
  * （{@code StrutsJUnit4TestCase}），且其 {@code setUp()} / {@code tearDown()}
  * 标注的是 Struts2 自有注解（{@code org.apache.struts2.interceptor.annotations.Before}），
  * 并<strong>不会</strong>被 JUnit 5 / JUnit 4 自动调用——开发者必须手动调用。</p>
@@ -90,17 +91,43 @@ public abstract class StrutsJUnit5Test<T extends org.apache.struts2.action.Actio
             }
             this.dispatcherInitParams.put("config", merged);
         }
+        // 让子类先定制初始化参数（例如把 requireAnnotations 打开）。
+        customizeDispatcherInitParams(this.dispatcherInitParams);
         // 关闭 Struts 2.7 引入的 requireAnnotations 默认检查
         // （默认行为：所有 setter 必须加 @StrutsParameter 注解才会被自动注入）。
         // 我们 demo 用的是传统 setter，关闭检查才能 setId / setName 等生效。
-        // 子类 struts.xml 中如果显式设置此常量会覆盖这里（这是 desired behavior）。
+        //
         // 注意 key 是 struts.parameters.requireAnnotations（来自 org/apache/struts2/default.properties）。
+        //
+        // ⚠️ 实测（2026-12-09）：**子类的 struts.xml 里写
+        //    <constant name="struts.parameters.requireAnnotations" value="true"/>
+        //    并不能覆盖这里的 false** —— Dispatcher 的 initParam 优先级高于 XML 常量。
+        //    所以要打开这个开关，子类必须覆写 customizeDispatcherInitParams(Map)，
+        //    而不是在自己的 struts.xml 里写 constant。
+        //    （putIfAbsent 保证子类已设置的值不会被这里覆盖。）
         this.dispatcherInitParams.putIfAbsent("struts.parameters.requireAnnotations", "false");
         System.err.println("[StrutsJUnit5Test] dispatcherInitParams.config = " + this.dispatcherInitParams.get("config"));
         initDispatcher(dispatcherInitParams);
         // 加载 classpath 上所有 struts-plugin.xml（注册 plugin 提供的 bean 和 package，
         // 例如 json-default / struts-bean-validation / spring-default 等）。
         loadAllStrutsPluginXmls();
+    }
+
+    /**
+     * 子类可覆写以定制 Dispatcher 的初始化参数。
+     *
+     * <p>调用时机：在 {@code initDispatcher(dispatcherInitParams)} 之前，
+     * 且在基类给 {@code struts.parameters.requireAnnotations} 兜底赋值之前
+     * ⇒ 子类在这里设过的值不会被基类覆盖（基类用的是 {@code putIfAbsent}）。</p>
+     *
+     * <p>典型用途：{@code demo-40-ognl-strict} 需要打开
+     * {@code struts.parameters.requireAnnotations} 来实测 {@code @StrutsParameter} 的强制行为，
+     * 而其余 demo 仍沿用基类默认的 {@code false}。</p>
+     *
+     * @param params Dispatcher 初始化参数表（可直接修改）
+     */
+    protected void customizeDispatcherInitParams(Map<String, String> params) {
+        // 默认不做任何事
     }
 
     /**
@@ -237,10 +264,19 @@ public abstract class StrutsJUnit5Test<T extends org.apache.struts2.action.Actio
      */
     @Override
     protected String executeAction(String uri) throws ServletException, UnsupportedEncodingException {
-        // 关键修复：Struts 7.3.0 的 StrutsJUnit4TestCase.getActionProxy() 内部用
-        // MockHttpServletRequest.setRequestURI(uri) 设置 URI，再调 getActionMapping(request)
+        // 关键修复：Struts 的 StrutsJUnit4TestCase.getActionProxy() 内部用
+        // MockHttpServletRequest.setRequestURI(uri) 设置 URI（Struts 7.5.1 起还会同时
+        // setServletPath(uri)，见下面第 3 条说明），再调 getActionMapping(request)
         // 解析。如果 uri 包含 query string (?username=...)，解析会失败。
         // 解决方案：在调 getActionProxy 前把 query string 剥掉，参数后面通过 request.setParameter 单独传。
+        //
+        // ⚠️ 升级到 Struts 7.5.x 的重要变化（WW-5842 / S2-086）：
+        //   RequestUtils.getUri() 不再回退到 requestURI - contextPath，只认
+        //   request.getServletPath() + getPathInfo()。
+        //   ⇒ 自己覆写 executeAction 的测试类（没走父类 getActionProxy）必须补
+        //     request.setServletPath(uri)，否则会报
+        //     "There is no Action mapped for action name ."。
+        //   本仓库里 demo-23（REST）与 demo-26（TestNG）就踩过这个坑。
         String uriOnly = uri;
         int qIdx = uri.indexOf('?');
         String query = null;

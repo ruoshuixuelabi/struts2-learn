@@ -1,4 +1,4 @@
-# Demo 13: 高级 Action 特性（Struts 7.3.0）
+# Demo 13: 高级 Action 特性（Struts 7.5.1）
 
 演示 Struts 2.x 三大高级 Action 特性：
 

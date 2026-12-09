@@ -44,7 +44,7 @@ public class UploadAction extends ActionSupport implements UploadedFilesAware {
         Path dir = Path.of(ctx.getRealPath("/WEB-INF/uploads"));
         Files.createDirectories(dir);
 
-        // 原始文件名用 getOriginalName()；内容用 getInputStream()（7.3.0 推荐，不落临时盘）
+        // 原始文件名用 getOriginalName()；内容用 getInputStream()（7.x 推荐，不落临时盘）
         Path target = dir.resolve(upload.getOriginalName());
         try (InputStream in = upload.getInputStream()) {
             Files.copy(in, target, StandardCopyOption.REPLACE_EXISTING);

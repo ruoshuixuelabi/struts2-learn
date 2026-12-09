@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.example.learn</groupId>
+        <artifactId>struts2-demo-parent</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+    <artifactId>demo-37-boot</artifactId>
+    <!--
+        Struts Boot 是「main() 启动」的应用，不是 war —— 没有 web.xml / struts.xml，
+        也没有 struts-plugin.xml（它不是插件）。因此用 jar 打包，
+        通过 exec-maven-plugin 跑 main()。
+    -->
+    <packaging>jar</packaging>
+
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+    </properties>
+
+    <dependencies>
+        <!--
+            struts2-boot-starter 自带 struts2-core + tomcat-embed-core，
+            且 jakarta.servlet.jsp-api 是 runtime 作用域（Boot 只支持 FreeMarker .ftl 视图）。
+        -->
+        <dependency>
+            <groupId>org.apache.struts</groupId>
+            <artifactId>struts2-boot-starter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!--
+            测试用：StrutsJUnit4TestCase 提供的 mock Servlet 环境。
+            用它把【真实的】struts2-core FreeMarker 渲染链路跑起来
+            （Boot 在 Windows 上起不了服务器，但 FreeMarker 的转义行为与 Boot 一致 ——
+             Boot 注册的也是 core 里的 freemarker result type）。
+        -->
+        <dependency>
+            <groupId>org.apache.struts</groupId>
+            <artifactId>struts2-junit-plugin</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!-- 公共测试基类：org.apache.struts2.StrutsJUnit5Test -->
+        <dependency>
+            <groupId>com.example.learn</groupId>
+            <artifactId>struts2-demo-test-support</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>demo-37-boot</finalName>
+        <plugins>
+            <!-- mvn exec:java -Dexec.mainClass=com.example.learn.struts2.demo37.GreeterApp -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.1.0</version>
+                <configuration>
+                    <mainClass>com.example.learn.struts2.demo37.GreeterApp</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

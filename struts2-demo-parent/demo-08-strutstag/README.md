@@ -1,6 +1,6 @@
 # Demo 08: Struts 标签库
 
-演示 Struts 7.3.0 常用 UI 标签：`<s:form>` `<s:textfield>` `<s:password>` `<s:radio>` `<s:checkbox>` `<s:select>` `<s:textarea>` `<s:submit>` `<s:reset>`，以及配套的 `<s:actionerror>` `<s:actionmessage>` `<s:fielderror>`。
+演示 Struts 7.5.1 常用 UI 标签：`<s:form>` `<s:textfield>` `<s:password>` `<s:radio>` `<s:checkbox>` `<s:select>` `<s:textarea>` `<s:submit>` `<s:reset>`，以及配套的 `<s:actionerror>` `<s:actionmessage>` `<s:fielderror>`。
 
 输入页 `input.jsp` → 提交到 `user-save.action` → 显示结果页 `result.jsp`（自动回显用户输入）。
 

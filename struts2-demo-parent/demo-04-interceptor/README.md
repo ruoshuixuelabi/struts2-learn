@@ -1,6 +1,6 @@
 # Demo 04: 自定义拦截器（基础）
 
-演示 Struts 7.3.0 自定义拦截器的基本写法。一个 Action 被一个自定义 `MyLoggerInterceptor`（继承 `AbstractInterceptor`）拦截，在控制台打印"前后"日志。
+演示 Struts 7.5.1 自定义拦截器的基本写法。一个 Action 被一个自定义 `MyLoggerInterceptor`（继承 `AbstractInterceptor`）拦截，在控制台打印"前后"日志。
 
 ## 启动
 

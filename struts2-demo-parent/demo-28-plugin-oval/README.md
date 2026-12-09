@@ -1,6 +1,6 @@
 # Demo 28: OVal 插件（OVal 验证集成）
 
-演示 Struts 7.3.0 `struts2-oval-plugin` + OVal 1.90：用 `@NotNull` / `@Length` / `@Email` / `@MatchPattern` 等 OVal 注解做字段验证。
+演示 Struts 7.5.1 `struts2-oval-plugin` + OVal 1.90：用 `@NotNull` / `@Length` / `@Email` / `@MatchPattern` 等 OVal 注解做字段验证。
 
 > **注意**：OVal 插件自 Struts 6.0 起被官方标记为 deprecated（按 Spec §7.4）。**新项目推荐使用 `struts2-bean-validation-plugin`（JSR-303）**；本 demo 仅用于学习与维护遗留项目。
 

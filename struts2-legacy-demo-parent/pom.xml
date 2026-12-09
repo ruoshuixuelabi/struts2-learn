@@ -10,7 +10,7 @@
     <packaging>pom</packaging>
 
     <name>Struts 2.5.30 Legacy Demo Parent</name>
-    <description>遗留版本 Struts 2.5.30 demo 父项目（JDK 8 + javax.servlet 4.0），用于展示 6.0 弃用 + 7.x 移除的插件</description>
+    <description>遗留版本 Struts 2.5.30 demo 父项目（JDK 8 + javax.servlet 4.0），用于展示 6.0 弃用 + 7.x 移除的插件。⚠️ Struts 2.5.x 已 EOL（2023-10-30），本父项目仅作历史对比与考古用，禁止用于新项目或生产环境。官方推荐迁移路径：2.5.x → 6.x.x → 7.3.0。详见 https://struts.apache.org/announce-2023#a20231030 与 https://struts.apache.org/eol-versions.html</description>
 
     <properties>
         <struts.version>2.5.30</struts.version>

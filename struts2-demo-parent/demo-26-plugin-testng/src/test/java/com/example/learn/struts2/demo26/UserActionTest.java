@@ -53,6 +53,9 @@ public class UserActionTest extends StrutsJUnit4TestCase<UserAction> {
         String method = bang >= 0 ? uri.substring(bang + 1, uri.lastIndexOf('.')) : null;
 
         request.setRequestURI(actionUri);
+        // Struts 7.5.0 起（WW-5842 / S2-086）：Action 映射以容器授权的 servlet path 为准，
+        // 不再回退到 requestURI - contextPath；Mock 请求必须显式设置 servletPath。
+        request.setServletPath(actionUri);
         org.apache.struts2.dispatcher.mapper.ActionMapping mapping = getActionMapping(request);
         org.apache.struts2.ActionProxyFactory factory =
             configurationManager.getConfiguration().getContainer()

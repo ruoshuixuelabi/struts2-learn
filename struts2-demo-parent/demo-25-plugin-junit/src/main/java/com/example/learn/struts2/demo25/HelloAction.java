@@ -15,7 +15,7 @@ public class HelloAction implements Action {
         if (user != null && user.getName() != null) {
             message = "Hello, " + user.getName() + "!";
         } else {
-            message = "Hello, Struts 7.3.0 (JUnit 5)!";
+            message = "Hello, Struts 7.5.1 (JUnit 5)!";
         }
         return SUCCESS;
     }

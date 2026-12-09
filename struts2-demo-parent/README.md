@@ -1,6 +1,6 @@
-# Struts 2 Demo Parent（Struts 7.3.0 GA）
+# Struts 2 Demo Parent（Struts 7.5.1 GA）
 
-**当前版本学习项目**，覆盖 Struts 7.3.0 GA + JDK 17 + Jakarta Servlet 6。
+**当前版本学习项目**，覆盖 Struts 7.5.1 GA + JDK 17 + Jakarta Servlet 6。
 
 ## 包含 36 个子模块
 

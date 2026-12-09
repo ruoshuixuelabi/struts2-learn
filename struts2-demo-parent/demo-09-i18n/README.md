@@ -1,4 +1,4 @@
-# Demo 09: 国际化 i18n 与本地化（Struts 7.3.0）
+# Demo 09: 国际化 i18n 与本地化（Struts 7.5.1）
 
 演示 Struts 2.x 的 i18n 机制：全局资源文件 + 中英文切换 + Action 中 getText() + JSP 中 `<s:text>`。
 

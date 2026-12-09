@@ -4,7 +4,7 @@
 <html>
 <head><title>Demo 07: OGNL</title></head>
 <body>
-<h1>OGNL Demo (Struts 7.3.0)</h1>
+<h1>OGNL Demo (Struts 7.5.1)</h1>
 
 <h2>1. Action 属性</h2>
 <p>message = <s:property value="message"/></p>
