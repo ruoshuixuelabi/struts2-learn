@@ -11,8 +11,6 @@
     <packaging>war</packaging>
 
     <properties>
-        <maven.compiler.source>1.8</maven.compiler.source>
-        <maven.compiler.target>1.8</maven.compiler.target>
         <!-- DWR 2.x 是 struts2-dwr-plugin 2.5.30 兼容的最后一个稳定版本 -->
         <dwr.version>2.0.10</dwr.version>
     </properties>

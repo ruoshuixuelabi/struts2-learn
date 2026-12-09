@@ -11,8 +11,6 @@
     <packaging>war</packaging>
 
     <properties>
-        <maven.compiler.source>1.8</maven.compiler.source>
-        <maven.compiler.target>1.8</maven.compiler.target>
         <!-- Pell Multipart 库版本（第三方，源自 Jetty/Pell 项目） -->
         <pell.version>2.1.5</pell.version>
     </properties>

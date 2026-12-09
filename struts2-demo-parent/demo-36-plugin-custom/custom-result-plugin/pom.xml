@@ -14,8 +14,6 @@
     <description>演示如何写一个 Struts 2 插件：自定义 Result 类型，把 Action 返回的 location 字符串转大写后输出。</description>
 
     <properties>
-        <maven.compiler.source>17</maven.compiler.source>
-        <maven.compiler.target>17</maven.compiler.target>
     </properties>
 
     <dependencies>

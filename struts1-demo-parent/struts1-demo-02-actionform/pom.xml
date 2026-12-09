@@ -10,8 +10,6 @@
     <artifactId>struts1-demo-02-actionform</artifactId>
     <packaging>war</packaging>
     <properties>
-        <maven.compiler.source>1.8</maven.compiler.source>
-        <maven.compiler.target>1.8</maven.compiler.target>
     </properties>
     <dependencies>
         <!-- Struts 1 核心坐标：注意 artifactId 是 struts（不带 2） -->

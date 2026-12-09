@@ -77,8 +77,6 @@
         <jakarta.servlet.jsp.version>3.1.1</jakarta.servlet.jsp.version>
         <junit.jupiter.version>5.10.2</junit.jupiter.version>
         <spring.version>6.2.3</spring.version>
-        <maven.compiler.source>17</maven.compiler.source>
-        <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     </properties>
@@ -262,8 +260,26 @@
                     <artifactId>maven-compiler-plugin</artifactId>
                     <version>3.13.0</version>
                     <configuration>
-                        <source>${maven.compiler.source}</source>
-                        <target>${maven.compiler.target}</target>
+                        <!--
+                            这里必须写【字面量】，不能写 ${maven.compiler.source}。
+
+                            原因（实测 2026-12-09）：本机 ~/.m2/settings.xml 里有
+                            <profile><id>jdk-21</id><activation><jdk>21</jdk></activation>
+                            <properties><maven.compiler.source>21</maven.compiler.source>...
+                            </properties></profile>，它【自动激活】。
+                            而 settings.xml 的 active profile 属性优先级【高于】POM 的
+                            <properties>，于是写 ${maven.compiler.source} 会解析成 21，
+                            产物字节码变成 major 65（Java 21）—— 与本父项目声称的 JDK 目标不符。
+
+                            插件里写死字面量后，插件显式 configuration 的优先级高于
+                            用户属性，settings.xml 再也改不动它。
+
+                            用 <release> 而不是 <source>/<target>：
+                            release 17 不只定字节码级别，还会按该 JDK 的 API 签名做校验，
+                            避免「在新 JDK 上编译却误用了新 JDK 才有的 API」。
+                            （本项目面向 JDK 17；Struts 7.x 要求 JDK 17+。）
+                        -->
+                        <release>17</release>
                     </configuration>
                 </plugin>
                 <plugin>
